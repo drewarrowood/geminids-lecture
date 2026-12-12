@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="A lecture on the December 2026 Geminid meteor shower: Phaethon's orbit, the velocity triangle at the node, the projective geometry of the radiant, and the zenithal cosine law, with computed diagrams and animation.">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="Phaethon's eccentric ellipse, the velocity triangle at the node, the radiant as a vanishing point, and the cosine law of the slab.">
+<meta property="og:image" content="https://drewarrowood.github.io/geminids-lecture/figures/geminid_illustration.png">
+<style>
+:root{--paper:#f3ecdd;--card:#fbf7ec;--ink:#2a2119;--faint:#6f6150;--rule:#cdbf9f;--plate:#0b1020;--gold:#a87912;--red:#9a3324;--blue:#2e5c8a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.sans,nav,figcaption,.byline,.props,footer,.small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--plate);color:#efe6d0;padding:56px 24px 40px;text-align:center;border-bottom:4px double var(--gold)}
+header h1{margin:0 auto 10px;max-width:900px;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;letter-spacing:.01em;line-height:1.15}
+.byline{color:#cdbf9f;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.hero{max-width:1100px;margin:28px auto 0}
+.hero img{width:100%;height:auto;display:block;border:1px solid #4b4330;border-radius:3px}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,236,221,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;padding:10px 14px;font-size:.82rem}
+nav a{color:var(--faint);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:12px 22px 60px}
+section{padding-top:28px}
+h2{font-size:1.55rem;line-height:1.25;margin:1.6em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--rule);font-weight:600}
+p{margin:0 0 1.05em;hyphens:auto}
+.small{font-size:.82rem;color:var(--faint);line-height:1.5}
+a{color:var(--blue)}
+.eq{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:1.2em 0;padding:.8em 1.1em;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);font-family:"Cambria Math","STIX Two Math","Latin Modern Math","DejaVu Serif",Georgia,serif;font-size:1.08rem;overflow-x:auto}
+.eq b{font-weight:400;color:var(--faint);font-family:inherit;white-space:nowrap}
+.plate{margin:1.8em -60px;background:var(--plate);color:#e6dcc3;border:1px solid #2b2a24;border-radius:4px;overflow:hidden;box-shadow:0 6px 22px rgba(30,20,5,.28)}
+.plate img,.plate video{display:block;width:100%;height:auto;background:var(--plate)}
+.plate.wide img{background:#f3ecdd}
+figcaption{padding:12px 18px 14px;font-size:.84rem;line-height:1.5;color:#d9cfb6}
+.rule{margin:1.6em 0;padding:1em 1.2em;border:1px solid var(--rule);border-left:4px solid var(--red);background:var(--card);font-style:italic}
+.rule strong{font-style:normal;color:var(--red);margin-right:.4em}
+dl.props{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:1.3em 0;padding:14px 18px;background:var(--card);border:1px solid var(--rule);font-size:.9rem}
+dl.props dt{font-weight:600;color:var(--faint)}dl.props dd{margin:0}
+ul.src{padding-left:1.2em;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.9rem;line-height:1.6}
+footer{border-top:4px double var(--gold);background:var(--plate);color:#bdb292;text-align:center;padding:26px 18px;font-size:.84rem;line-height:1.6}
+footer a{color:#e2c97d}
+@media (max-width:900px){.plate{margin-left:-22px;margin-right:-22px;border-radius:0}}
+@media (max-width:560px){body{font-size:17px}dl.props{grid-template-columns:1fr}.eq{font-size:.95rem}}
+@media print{nav,.plate video{display:none}header{background:none;color:#000}}
+</style>
+</head>
+<body>
+<header>
+<h1>{{TITLE}}</h1>
+<div class="byline">{{BYLINE}}</div>
+<div class="hero"><img src="figures/geminid_illustration.png" alt="Generated illustration: Geminid meteors radiating from a point near Gemini above a snowy winter hillside, under a faint golden celestial grid" width="1280" height="720"></div>
+</header>
+<nav>{{NAV}}<a href="#s7">Sources</a></nav>
+<main>
+{{BODY}}
+</main>
+<footer>
+Orbital elements: JPL Small-Body Database. Stream and radiant: IAU Meteor Data Center and the International Meteor Organization. Moon: USNO.<br>
+Diagrams, animation and calculations are reproducible from <a href="scripts/">scripts/</a>. The header illustration is AI-generated and is decoration, not data.<br>
+<a href="https://github.com/drewarrowood/geminids-lecture">Source repository</a>
+</footer>
+</body>
+</html>

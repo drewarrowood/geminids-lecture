@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geometry of the Geminids</title>
+<meta name="description" content="A lecture on the December 2026 Geminid meteor shower: Phaethon's orbit, the velocity triangle at the node, the projective geometry of the radiant, and the zenithal cosine law, with computed diagrams and animation.">
+<meta property="og:title" content="The Geometry of the Geminids">
+<meta property="og:description" content="Phaethon's eccentric ellipse, the velocity triangle at the node, the radiant as a vanishing point, and the cosine law of the slab.">
+<meta property="og:image" content="https://drewarrowood.github.io/geminids-lecture/figures/geminid_illustration.png">
+<style>
+:root{--paper:#f3ecdd;--card:#fbf7ec;--ink:#2a2119;--faint:#6f6150;--rule:#cdbf9f;--plate:#0b1020;--gold:#a87912;--red:#9a3324;--blue:#2e5c8a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.sans,nav,figcaption,.byline,.props,footer,.small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--plate);color:#efe6d0;padding:56px 24px 40px;text-align:center;border-bottom:4px double var(--gold)}
+header h1{margin:0 auto 10px;max-width:900px;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;letter-spacing:.01em;line-height:1.15}
+.byline{color:#cdbf9f;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.hero{max-width:1100px;margin:28px auto 0}
+.hero img{width:100%;height:auto;display:block;border:1px solid #4b4330;border-radius:3px}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,236,221,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;padding:10px 14px;font-size:.82rem}
+nav a{color:var(--faint);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:12px 22px 60px}
+section{padding-top:28px}
+h2{font-size:1.55rem;line-height:1.25;margin:1.6em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--rule);font-weight:600}
+p{margin:0 0 1.05em;hyphens:auto}
+.small{font-size:.82rem;color:var(--faint);line-height:1.5}
+a{color:var(--blue)}
+.eq{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:1.2em 0;padding:.8em 1.1em;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);font-family:"Cambria Math","STIX Two Math","Latin Modern Math","DejaVu Serif",Georgia,serif;font-size:1.08rem;overflow-x:auto}
+.eq b{font-weight:400;color:var(--faint);font-family:inherit;white-space:nowrap}
+.plate{margin:1.8em -60px;background:var(--plate);color:#e6dcc3;border:1px solid #2b2a24;border-radius:4px;overflow:hidden;box-shadow:0 6px 22px rgba(30,20,5,.28)}
+.plate img,.plate video{display:block;width:100%;height:auto;background:var(--plate)}
+.plate.wide img{background:#f3ecdd}
+figcaption{padding:12px 18px 14px;font-size:.84rem;line-height:1.5;color:#d9cfb6}
+.rule{margin:1.6em 0;padding:1em 1.2em;border:1px solid var(--rule);border-left:4px solid var(--red);background:var(--card);font-style:italic}
+.rule strong{font-style:normal;color:var(--red);margin-right:.4em}
+dl.props{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:1.3em 0;padding:14px 18px;background:var(--card);border:1px solid var(--rule);font-size:.9rem}
+dl.props dt{font-weight:600;color:var(--faint)}dl.props dd{margin:0}
+ul.src{padding-left:1.2em;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.9rem;line-height:1.6}
+footer{border-top:4px double var(--gold);background:var(--plate);color:#bdb292;text-align:center;padding:26px 18px;font-size:.84rem;line-height:1.6}
+footer a{color:#e2c97d}
+@media (max-width:900px){.plate{margin-left:-22px;margin-right:-22px;border-radius:0}}
+@media (max-width:560px){body{font-size:17px}dl.props{grid-template-columns:1fr}.eq{font-size:.95rem}}
+@media print{nav,.plate video{display:none}header{background:none;color:#000}}
+</style>
+</head>
+<body>
+<header>
+<h1>The Geometry of the Geminids</h1>
+<div class="byline">A Lucasian lecture by the Isaac Newton likeness, 12 December 2026, for Drew Arrowood.</div>
+<div class="hero"><img src="figures/geminid_illustration.png" alt="Generated illustration: Geminid meteors radiating from a point near Gemini above a snowy winter hillside, under a faint golden celestial grid" width="1280" height="720"></div>
+</header>
+<nav><a href="#s1">Prefatory note</a><a href="#s2">I. The phenomenon and its parent body (3200 Phaethon)</a><a href="#s3">II. Conic geometry and the node</a><a href="#s4">III. Relative motion and the velocity triangle</a><a href="#s5">IV. Projective geometry of the radiant and the zenithal cosine law</a><a href="#s6">V. Observing the December 2026 return</a><a href="#s7">Sources</a></nav>
+<main>
+<section id="s1"><h2>Prefatory note</h2>
+<p>Lucasian lecture of 12 December 2026, by the Isaac Newton likeness, for Drew Arrowood. The figures are drawn from Keplerian elements I fetched this session — Phaethon from the JPL Small-Body Database, the Geminid mean orbit from the IAU Meteor Data Center, Earth and Mercury from JPL's approximate elements — and from the vis-viva equation applied at the node. I quote no number I have not computed or read in those sources.</p>
+<aside class="rule"><strong>Propositio.</strong> Vis centripeta reciproce ut quadratum distantiae; orbita sectio conica, umbilico in Sole. A centripetal force inversely as the square of the distance; the orbit a conic section, with a focus at the Sun. (My own summary of Principia I, Props. XI–XIII and XVII, not a quotation.)</aside>
+<p>That same geometry governs every grain of the meteoroid stream. What follows is demonstration, not folklore.</p>
+</section>
+<section id="s2"><h2>I. The phenomenon and its parent body (3200 Phaethon)</h2>
+<p>Each December Earth crosses a dense ribbon of solid grains. The ribbons of most showers are the debris of icy comets. The Geminids are not. Their parent is the Apollo asteroid (3200) Phaethon: B-type rock, diameter about 6.25 km, albedo about 0.11, spin period 3.60 h (JPL physical parameters). Its orbit is a tightly eccentric ellipse that carries it to within 0.140 AU of the Sun — less than half Mercury's perihelion — and out beyond 2.40 AU.</p>
+<p>Near perihelion Phaethon brightens and grows a short tail. For fourteen years that tail was taken for dust. Zhang and collaborators, using SOHO and STEREO colour filters, showed in 2023 that the tail appears in the sodium channel and is absent in the dust channel: it is sodium gas driven off the rock by the Sun's heat, not a cometary dust jet. The billion tons of Geminid meteoroids themselves are older debris. The present perihelion activity does not supply them; some disruptive event a few thousand years ago is the present working hypothesis. The geometry does not wait on that history. The stream's orbit is measured, and Earth cuts it every December at nearly the same solar longitude.</p>
+<dl class="props"><dt>Parent</dt><dd>(3200) Phaethon — Apollo / B-type rock asteroid</dd><dt>a, e, q, Q</dt><dd>1.2715 AU · 0.8897 · 0.1403 AU · 2.403 AU (JPL SBDB)</dd><dt>i, Ω, ω</dt><dd>22.31° · 265.10° · 322.30°</dd><dt>Period</dt><dd>523.7 d = 1.43 yr</dd><dt>Present activity</dt><dd>Sodium gas tail at perihelion (Zhang et al. 2023); not dust</dd></dl>
+</section>
+<section id="s3"><h2>II. Conic geometry and the node</h2>
+<p>An inverse-square force about the Sun yields a conic with one focus at the Sun. For Phaethon that conic is an ellipse of eccentricity e = 0.8897. The perihelion and aphelion follow at once:</p>
+<div class="eq"><span>q = a(1 − e) = 0.1403 AU,  Q = a(1 + e) = 2.403 AU</span><b>(1)</b></div>
+<p>Kepler's third law (in the Gaussian form with the solar mass as unit) gives the period P = a<sup>3/2</sup> years = 1.43 yr, or 523.7 days — which matches the JPL SBDB period to the digit I retain. The line of nodes is the intersection of Phaethon's plane with the ecliptic. Inclination i = 22.31° is the dihedral angle between those planes; it is drawn end-on in the inset of Fig. 1.</p>
+<figure class="plate wide"><a href="figures/fig1_phaethon_orbit.png"><img src="figures/fig1_phaethon_orbit.png" alt="To-scale ecliptic projection of Phaethon, Mercury, Earth and the Geminid stream, with a side-view inset of the 22.3° inclination and a table of Phaethon&#x27;s orbital elements." loading="lazy"></a><figcaption>Fig. 1. The node where Earth cuts the Geminid stream. Phaethon from JPL SBDB (epoch JD 2461200.5); stream mean orbit from IAU MDC (Jenniskens 2023). Solid red: north of the ecliptic; dashed red: south. Gold: Geminid stream. Blue: Earth. Grey: Mercury.</figcaption></figure>
+<p>The Geminid stream's mean orbit (IAU MDC, Jenniskens 2023) has q ≈ 0.145 AU, e ≈ 0.889, i ≈ 22.9°, Ω ≈ 261.6°, ω ≈ 324.3°. Its descending node — the point where meteoroids pass south through the ecliptic — falls at r ≈ 0.985 AU. Earth is there in mid-December, when the Sun's ecliptic longitude is near 262°. That is why the shower returns at the same season every year: the node is fixed relative to the stars of the ecliptic, and Earth reaches it when the calendar reaches mid-December. Phaethon's own descending node today lies inside Earth's orbit at r ≈ 0.895 AU; the stream is broad, and its mean orbit, set by ejections long past and by the planets' perturbations since, is not Phaethon's present orbit. The shower is the crossing of two curves, not a visit to the asteroid.</p>
+</section>
+<section id="s4"><h2>III. Relative motion and the velocity triangle</h2>
+<p>At distance r from the Sun an orbit of semi-major axis a has speed given by the vis-viva equation — the energy integral of motion under the inverse-square law (it follows from Principia I, Prop. XL):</p>
+<div class="eq"><span>v = √[GM☉ (2/r − 1/a)],  √(GM☉ / 1 AU) = 29.785 km/s</span><b>(2)</b></div>
+<p>At the Geminid node the stream's heliocentric speed is 33.50 km/s; Earth's is 30.25 km/s. The two velocity vectors are not parallel: the stream's plane is inclined 22.9°, and its argument of perihelion places the node well off the major axis. The angle between the two vectors, computed from the full three-dimensional states, is 63.3°. The relative encounter speed is then the length of their difference:</p>
+<div class="eq"><span>Vg² = vs² + v⊕² − 2 vs v⊕ cos θ  ⇒  Vg = 33.56 km/s</span><b>(3)</b></div>
+<p>That is the geocentric speed before Earth's gravity acts. The planet's pull adds its own escape speed (11.19 km/s at the surface, to first order for a meteoroid that arrives from infinity relative to Earth):</p>
+<div class="eq"><span>V∞ = √(Vg² + vesc²) = 35.4 km/s</span><b>(4)</b></div>
+<p>The IMO calendar lists V<sub>∞</sub> = 35 km/s; the IAU MDC (Jenniskens 2023) lists the pre-acceleration V<sub>g</sub> as 33.8 km/s. My triangle recovers both to the precision these rounded catalogues carry.</p>
+<figure class="plate wide"><a href="figures/fig2_velocity_triangle.png"><img src="figures/fig2_velocity_triangle.png" alt="Scaled velocity vector triangle at the Geminid node, with Earth&#x27;s velocity, the stream velocity, their difference, and the aberration of the radiant toward Earth&#x27;s apex." loading="lazy"></a><figcaption>Fig. 2. The velocity triangle at the node, and the aberration of the radiant. Drawn to scale in the plane of the two heliocentric velocities. The apparent radiant (−v<sub>rel</sub>) lies 53.6° from the heliocentric radiant (−v<sub>stream</sub>), shifted toward the apex of Earth's way.</figcaption></figure>
+<p>The direction of −v<sub>rel</sub> is the direction from which the meteors appear to come — the radiant. Because Earth is moving, that direction is not −v_stream. The radiant is aberrated forward toward the apex of Earth's way, by 53.6° in this computation. The resulting coordinates are RA 113.4°, Dec +32.4°; the IAU MDC lists RA 113.0°, Dec +32.4°. The agreement is the check that the triangle is right. The radiant sits beside Castor in Gemini; that is geometry, not naming.</p>
+</section>
+<section id="s5"><h2>IV. Projective geometry of the radiant and the zenithal cosine law</h2>
+<p>The meteoroids that strike Earth in a given hour travel on nearly parallel paths through space — the stream is wide compared with the Earth, and the chords across our atmosphere are short. Parallel lines, under central projection onto the observer's celestial sphere, converge to a single vanishing point. That point is the radiant. A track of physical length L at distance d, seen at angular distance θ from the radiant, subtends an angle of order (L/d) sin θ. Near the radiant, sin θ is small: the tracks look short, almost like points. At θ = 90° they look longest. That is why an observer who stares at Castor sees few long streaks, while one who looks sixty degrees away sees the classical long Geminid trails.</p>
+<figure class="plate wide"><a href="figures/fig3_radiant_perspective.png"><img src="figures/fig3_radiant_perspective.png" alt="Three-panel geometric figure: parallel meteoroid tracks converging to a vanishing point; an azimuthal-equidistant sky map around the Geminid radiant near Castor and Pollux with track lengths proportional to sin θ; and an atmospheric slab illustrating the cos z flux law." loading="lazy"></a><figcaption>Fig. 3. (a) Parallel tracks share one vanishing point — the radiant. (b) What the eye sees: track length ∝ sin θ. (c) The cosine law of the atmospheric slab: observed rate ∝ cos z = sin h_R.</figcaption></figure>
+<p>The same geometry governs the count. Let a horizontal patch of the meteor layer have area A. The meteoroids arrive along a direction that makes zenith angle z with the vertical (so the radiant altitude is h<sub>R</sub> = 90° − z). The cross-section they present is A cos z = A sin h_R. Observed rate is therefore proportional to the product of the space flux and sin h_R. The IMO Zenithal Hourly Rate is the observed rate divided by that factor (and by a magnitude-limit correction), referred to a radiant in the zenith under a standard sky. Geminids appear at a mean observed beginning height of about 91 km (Astronomy &amp; Astrophysics 2004, doi 10.1051/0004-6361:20041398); that is the slab drawn in Fig. 3c.</p>
+</section>
+<section id="s6"><h2>V. Observing the December 2026 return</h2>
+<figure class="plate "><a href="figures/geminid_illustration.png"><img src="figures/geminid_illustration.png" alt="Night-sky illustration of the Geminid meteor shower: yellow-white meteors radiating from a point near Gemini above a dark winter hillside, with faint golden celestial arcs." loading="lazy"></a><figcaption>Illustration (generated). Looking up from a winter horizon toward the radiant in Gemini. The streaks obey the perspective of Fig. 3: short near the radiant, longer far from it.</figcaption></figure>
+<p>The IMO Working List for 2026 places the Geminid maximum at 14 h UT on 14 December, at solar longitude λ<sub>☉</sub> = 262.2°, with a listed ZHR of 150. The peak is broad: ZHRs of 100 and more are expected over roughly 10–12 hours, and reliable maxima of recent decades have fallen between λ<sub>☉</sub> = 261.5° and 262.4° (13 Dec, 21 h UT to 14 Dec, 18 h UT). Robert Lunsford's IMO observing note of 7 December 2026 confirms the same timing and notes that only the Hawaiian Islands sit near the longitude where the radiant is in the zenith at 14:00 UT.</p>
+<figure class="plate video"><video controls playsinline loop muted preload="metadata" poster="media/geminids_geometry_poster.jpg"><source src="media/geminids_geometry_video.mp4" type="video/mp4">Your browser cannot play this video; <a href="media/geminids_geometry_video.mp4">download it</a>.</video><figcaption>Computed animation, 12 s (no camera, no photography). Scene I: Earth meets the stream at its descending node; v<sub>stream</sub> = 33.50, v<sub>Earth</sub> = 30.25, v<sub>rel</sub> = 33.56 km/s, V<sub>∞</sub> = 35.4 km/s with Earth’s pull. Scene II: 31 parallel tracks in an ablation layer near 84–100 km, seen from 40.7° N on a stereographic Hipparcos sky; every streak lies on a line through the radiant (RA 113.0°, Dec +32.4°), and the dashed back-extensions of three meteors meet there. Meteor motion slowed 3×; the tracks are a simulation, not observations.</figcaption></figure>
+<p>Moonlight this year is favourable. The USNO lunar phases place New Moon at 00:52 UT on 9 December 2026 and First Quarter at 05:42 UT on 17 December. On the peak night of 13/14 December the Moon is a waxing crescent of about 18% illumination (USNO RSTT for New York, 13 Dec 2026): it rises mid-morning, transits mid-afternoon, and sets around 20:43 local Eastern time, leaving the prime post-midnight hours dark. The IMO calendar likewise calls the Geminid maximum moon-free.</p>
+<dl class="props"><dt>Peak (IMO 2026)</dt><dd>14 Dec 2026, 14 h UT · λ<sub>☉</sub> = 262.2° · ZHR = 150</dd><dt>Radiant (IMO)</dt><dd>RA 112°, Dec +33° (near Castor); V<sub>∞</sub> = 35 km/s; r = 2.6</dd><dt>Activity window</dt><dd>4–20 December; good rates also on the night of 14/15</dd><dt>Moon at peak</dt><dd>Waxing crescent ~18%; sets early evening (USNO)</dd><dt>Best latitudes</dt><dd>Near 30° N; radiant culminates ~02 h local time</dd></dl>
+<p>What the eye can measure, without instruments: the radiant's place by backward prolongation of the trails; the foreshortening with θ; the rise of rates as the radiant climbs after midnight; the brightness and duration of individual meteors (the IMO notes the shower is known for bright meteors and fireballs, with a larger share of bright Geminids toward the end of the main maximum). What geometry alone will not give: the exact ZHR at your site. That number is flux times atmosphere times sky quality, and must be counted.</p>
+<aside class="rule"><strong>Regula.</strong> Quod demonstratum est, tene; quod nondum mensuratum, noli fingere. Hold what has been demonstrated; do not invent what has not yet been measured.</aside>
+</section>
+<section id="s7"><h2>Sources consulted this session</h2>
+<ul class="src">
+<li><a href="https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=3200&full-prec=1">JPL Small-Body Database API — (3200) Phaethon</a></li>
+<ul class="src">
+<li><a href="https://iaumdc.astro.sk/shower/4">IAU Meteor Data Center — 00004 GEM / Geminids</a></li>
+<ul class="src">
+<li><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO Meteor Shower Calendar 2026 (PDF)</a></li>
+<ul class="src">
+<li><a href="https://www.imo.net/2026/12/viewing-the-2026-geminid-meteor-shower/">Viewing the 2026 Geminid Meteor Shower (Lunsford)</a></li>
+<ul class="src">
+<li><a href="https://www.nasa.gov/solar-system/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">Asteroid’s Comet-Like Tail Is Not Made of Dust (Zhang / NASA)</a></li>
+<ul class="src">
+<li><a href="https://aa.usno.navy.mil/api/moon/phases/date?date=2026-12-01&nump=4">USNO Moon phases API</a></li>
+</ul>
+<p class="small">Computed numbers used in the figures (this session): stream node r = 0.985 AU; v<sub>stream</sub> = 33.50 km/s; v<sub>⊕</sub> = 30.25 km/s; θ = 63.3°; V<sub>g</sub> = 33.56 km/s; V<sub>∞</sub> = 35.4 km/s; radiant RA 113.4°, Dec +32.4°. The ~91 km mean beginning height is from the A&amp;A 2004 study cited above, not a measurement of mine.</p>
+</section>
+</main>
+<footer>
+Orbital elements: JPL Small-Body Database. Stream and radiant: IAU Meteor Data Center and the International Meteor Organization. Moon: USNO.<br>
+Diagrams, animation and calculations are reproducible from <a href="scripts/">scripts/</a>. The header illustration is AI-generated and is decoration, not data.<br>
+<a href="https://github.com/drewarrowood/geminids-lecture">Source repository</a>
+</footer>
+</body>
+</html>
